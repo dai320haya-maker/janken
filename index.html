@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>じゃんけん</title>
+
+    <!-- CSS読み込み -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- jQuery読み込み -->
+    <script src="js/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+    <header>
+        <h1>じゃんけん</h1>
+    </header>
+
+    <main>
+        <div class="card">
+            <ul class="choices">
+                <li id="gu" class="choice-btn">✊ グー</li>
+                <li id="choki" class="choice-btn">✌️ チョキ</li>
+                <li id="pa" class="choice-btn">✋ パー</li>
+            </ul>
+            <div class="result-area">
+                <div>
+                    コンピュータの手：「<span id="pc-hand">まだ選んでいません</span>」
+                </div>
+                <div id="result" class="result">手を選んでください</div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // じゃんけんアプリ概要 -----------------------------------------------
+        // 
+        // 【基本機能】
+        // - プレイヤーがグー・チョキ・パーのボタンをクリックできる
+        // - コンピュータがランダムに手を選ぶ
+        // - 勝敗を判定して結果を表示する
+        // - 結果に応じて色分け表示する
+        // 
+        // 【画面構成】
+        // - #gu ボタン: グーを選択
+        // - #choki ボタン: チョキを選択  
+        // - #pa ボタン: パーを選択
+        // - #pc-hand: コンピュータの手を表示
+        // - #result: 勝敗結果を表示
+        // 
+        // ---------------------------------------------------------------
+
+        // じゃんけんゲームの JavaScript を記述してください！
+
+
+        $(".choice-btn").on("click", function () {
+
+            const PC = Math.floor(3 * (Math.random()))
+            // console.log(PC)
+
+            if (PC === 0) {
+                $("#pc-hand").html("✊ グー")
+            } else if (PC === 1) {
+                $("#pc-hand").html("✌️ チョキ")
+            } else {
+                $("#pc-hand").html("✋ パー")
+            }
+
+            const choicebtnid = $(this).attr("id")
+            // console.log(choicebtnid)
+
+            let ME = 0
+            if (choicebtnid === "gu") {
+                ME = 0
+            } else if (choicebtnid === "choki") {
+                ME = 1
+            } else {
+                ME = 2
+            }
+            // console.log(ME)
+
+            const match = ME - PC
+            // console.log(match)
+
+            if (match == -1 || match == 2) {
+                $("#result").html("勝ち")
+                $("#result").css({
+                    "background-color":"white",
+                    "color":"black"
+                })
+            } else if (match == 0) {
+                $("#result").html("あいこ")
+                $("#result").css({
+                    "background-color": "gray",
+                    "color": "white"
+                })
+            } else {
+                $("#result").html("負け")
+                $("#result").css({
+                    "background-color": "black",
+                    "color": "white"
+                })
+            }
+        }
+        )
+
+    </script>
+</body>
+
+</html>
